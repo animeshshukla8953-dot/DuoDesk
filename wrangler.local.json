@@ -1,0 +1,39 @@
+{
+  "name": "duodesk-study-beta",
+  "main": "server/worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "MAX_STUDENTS": "300"
+  },
+  "ratelimits": [
+    {
+      "name": "ENTRY",
+      "namespace_id": "830151",
+      "simple": {
+        "limit": 15,
+        "period": 60
+      }
+    },
+    {
+      "name": "WRITES",
+      "namespace_id": "830152",
+      "simple": {
+        "limit": 110,
+        "period": 60
+      }
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "duodesk-study-db",
+      "database_id": "00000000-0000-4000-8000-000000000001"
+    }
+  ]
+}

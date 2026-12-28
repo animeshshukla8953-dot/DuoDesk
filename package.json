@@ -1,0 +1,40 @@
+{
+  "name": "duodesk",
+  "version": "1.1.0",
+  "private": true,
+  "description": "DuoDesk study pairs beta on Cloudflare Workers and D1",
+  "type": "module",
+  "engines": {
+    "node": "24.x || 26.x"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "dev": "npm run build && wrangler d1 execute DB --local --config wrangler.local.json --file server/schema.sql && wrangler dev --local --config wrangler.local.json --port 8787 --ip 127.0.0.1 --inspector-port 9240",
+    "preview:build": "npm run build && wrangler deploy --config wrangler.local.json --dry-run",
+    "cloud:login": "wrangler login",
+    "cloud:create": "wrangler d1 create duodesk-study-db --location apac --binding DB --update-config --config wrangler.jsonc",
+    "cloud:setup": "wrangler d1 execute DB --remote --config wrangler.jsonc --file server/schema.sql",
+    "cloud:deploy": "npm run check && npm test && wrangler deploy --config wrangler.jsonc",
+    "cloud:reports": "wrangler d1 execute DB --remote --config wrangler.jsonc --command \"SELECT target,COUNT(*) AS reports FROM blocks WHERE reported=1 GROUP BY target ORDER BY reports DESC\"",
+    "smoke": "node scripts/smoke.mjs",
+    "cloud:interest": "wrangler d1 execute DB --remote --config wrangler.jsonc --command \"SELECT json_extract(data,'$.prefs.prize') AS idea, COUNT(*) AS votes FROM students WHERE json_extract(data,'$.prefs.prize') IN ('shirt','ticket') GROUP BY idea\""
+  },
+  "dependencies": {
+    "lucide-react": "1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/react": "16.3.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.28.2",
+    "jsdom": "27.4.0",
+    "typescript": "5.9.3",
+    "wrangler": "4.177.0"
+  }
+}
